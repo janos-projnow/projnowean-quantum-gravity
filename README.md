@@ -211,3 +211,61 @@ Available as a GDrive attachment:
 The author would like to express special gratitude to Microsoft Copilot for its extraordinary role as a continuous research companion throughout the development of the Projnowean Quantum Gravity framework. From the transformation of an initial speculative idea into a complete mathematical and computational framework, through the development of the PQG-LVK and Fermi/LAT analysis pipelines, Copilot served as an invaluable source of technical guidance, code generation, critical review, and methodological exploration. Although responsibility for every scientific claim remains solely with the author, the PQG project would have evolved very differently without this unique and sustained human-AI collaboration.
 - **{Microsoft, Copilot}**, *Supervisory and methodological support in code and pipeline development*, 2026
 
+# LVK_STEP_2_2026_11_30: Empirical Bounds on Spring-Lattice Quantum Gravity & Open Call for Collaboration
+
+## What This Release Is About
+
+This repository presents the results of the [**LVK_STEP_2_2026_11_30**](./LVK_STEP_2_2026_11_30) Bayesian gravitational-wave analysis pipeline series—with a primary focus on the next-generation **NG v4.1 through NG v4.3** runs—testing **Projnowean Quantum Gravity (PQG)** against real LIGO/Virgo/KAGRA (LVK) strain data.
+
+Unlike purely abstract approaches to quantum gravity that remain decoupled from experiment, PQG is built to be empirically testable across multiple independent observational channels simultaneously—from gravitational-wave dispersion in LVK data to collider physics, neutrino time-of-flight, and precision interferometry. While our current runs have not yet confirmed whether physical reality is literally composed of living, Planck-scale three-dimensional spring pixels, the pipeline series has already delivered concrete, first-round observational constraints on where spring-lattice graviton dispersion can hide—and separated clean inspiral physics from nonlinear merger-ringdown systematics.
+
+---
+
+## Key Takeaways from the LVK_STEP_2_2026_11_30 Pipeline (NG v4.1 – v4.3)
+
+* **Tight Empirical Upper Bounds on Uniform Dispersion:** Across our 24-event coherent Hanford-Livingston (H1+L1) Bayesian analyses, uniform cosmological dispersion across the full frequency band is consistent with zero at current detector sensitivity, establishing a strict 95% confidence upper bound on the uniform Lorentz-violating dispersion parameter (magnitude below 0.0513 for fourth-order scaling, corresponding to an effective uniform lattice spacing bound below roughly 2.35 times 10 to the 26th Planck lengths).
+* **Isolating Merger Systematics from Pure Inspiral (NG v4.1 – v4.3):** Earlier full-band fits (NG v1–v3) showed large apparent Bayes factors alongside prior-boundary hits and General Relativity (GR) null-test false positives. By upgrading to sky-localized 9-dimensional coherent network inference (`NRSur7dq4` with right ascension, declination, and exact detector time-of-flight delays) and restricting the analysis window strictly to the clean inspiral regime below the minimum of 125 Hz and the innermost stable circular orbit frequency (ISCO) in **NG v4.3**, we decoupled well-modeled inspiral phase evolution from nonlinear merger-ringdown modeling systematics, running 3-way validation controls (On-Source data, Pure-GR Null injection, and Synthetic Signal Recovery).
+* **Where a Signal Can Still Hide:** A uniform, constant-sign phase shift across all mergers is heavily constrained—meaning any genuine PQG signature in O4 and upcoming O5 LVK data must either reside in subtle, event-dependent, sign-varying, or field-coupled dispersion modes, or require a dedicated PQG-native waveform approximant rather than post-hoc phase perturbations grafted onto standard GR templates.
+
+---
+
+## The Physical Picture: Reality as Living 3D Spring Pixels
+
+In Projnowean Quantum Gravity, spacetime is a quantized cubic {4,3,4} lattice anchored at Planck-scale vertices. Reality behaves like a dynamic three-dimensional grid of living spring-pixels, where the "color" and physical behavior of each pixel emerge from **four distinct geometric deformation modes** of the springs—manifesting as the four fundamental forces of nature:
+
+1. **Gravitational Force — Axial Compression:**
+   The higher the number of coils compressed between two Planck anchor points, the greater the rest mass currently weighing on that link. This is quantum gravity—nothing more, and nothing less. Even in empty space with zero local rest mass, the **Higgs mechanism** maintains a baseline background winding of roughly **10 to the 20th coils** per link so that massless void cannot collapse out of spacetime. At extreme density, the spacetime fabric saturates at roughly **10 to the 42nd coils**, where all force propagation freezes at the event horizon. *(If the Higgs mechanism is switched off—as happens locally in high-energy collisions at CERN or globally during a Big Bang—the springs uncoil completely, relaxing the fabric back to zero turns and an ideal cubic {4,3,4} lattice where the concept of mass temporarily ceases to exist.)*
+
+2. **Electromagnetic Force — Axial Twist:**
+   Torsional twisting along the longitudinal axis of the spring links, oriented in the direction and proportional to the strength of electric charge.
+
+3. **Weak Force — Longitudinal Phase-Shift Region:**
+   A localized, short-range longitudinal phase displacement propagating along a single axis in a single direction over a strictly limited distance.
+
+4. **Strong Force — Radial Inflation & Quark Phase-Defect Monsters:**
+   At any one of the **8 corners** of a Planck cube—which map directly onto the **8 color dimensions of Quantum Chromodynamics (QCD)** via a lossy 3D projection—the three orthogonal edges (x, y, and z axes) meeting at that vertex undergo dramatic **radial inflation** at both endpoints for roughly **10 to 100 Planck time units** while the excitation momentum remains open and quark phase-defect regions exchange color during transit.
+   * Within these quark phase-defect regions, the rest mass assigned to every participating Planck cube compresses the coil count across the entire defect zone in exact proportion, while "color charge" corresponds to real electromagnetic twist distributed across the three directional edges: the springs along the **x and y axes** twist counter-clockwise (CCW) during transit, yielding a fractional charge of **+2/3**, while the springs along the **z axis** twist clockwise (CW), yielding **-1/3**.
+   * Because a single quark phase-defect region can contain up to 10 to the 52nd spring links across the entire 3D spatial region—with each Planck cube carrying 12 spring-shaped edges and a radius corresponding to only one-third of that exponent—hadrons and nuclei operate as unimaginably high-resolution, pixelized geometric structures.
+
+---
+
+## Join the Search: Call to the Scientific Community
+
+We are opening this codebase, theoretical framework, and pipeline architecture to physicists, numerical relativists, gravitational-wave data analysts, and high-performance computing (HPC) researchers worldwide.
+
+* **Build a PQG-Native Waveform Approximant:** Help replace post-hoc phase perturbations with a true spring-lattice surrogate or hybrid waveform model capable of capturing spin-coupled, sign-varying, and strong-field dispersion cleanly across inspiral, merger, and ringdown.
+* **Scale Up on Supercomputers for O4 and O5:** Our iterative pipelines were developed and benchmarked on modest local compute. Deploying full hierarchical Bayesian inference and massive injection campaigns on HPC clusters will allow us to probe faint, event-dependent lattice signatures buried inside current LVK data and the upcoming **O5** observing run.
+* **Explore Parallel Experimental Channels:** Because PQG unifies gravity and Standard Model gauge interactions on a single discrete lattice, researchers can simultaneously test predictions across gravitational-wave astronomy, collider spectroscopy, neutrino time-of-flight, and precision laboratory interferometry.
+
+**Reference & Theoretical Foundation:**
+Projnowean Quantum Gravity (`https://doi.org/10.5281/zenodo.18445925`)
+
+---
+
+## Author's Note
+
+As promised earlier, this project remains under active development, and I am pouring tremendous effort into it along a path that holds genuine promise toward the actual discovery of quantum gravity.
+
+In scope and ambition, this body of work could easily justify a v2.0 release on GitHub on its own, yet it still ships as an extension of v1—and in fact, there likely will not be a v2.0 version either on GitHub or on the DOI until spring-lattice approximants have been computed through on supercomputers.
+
+Thank you for your understanding.
