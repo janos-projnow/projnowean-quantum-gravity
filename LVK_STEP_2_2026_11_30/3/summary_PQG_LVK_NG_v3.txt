@@ -1,0 +1,134 @@
+================================================================================
+  PROJNOWEAN QUANTUM GRAVITY (PQG) — SYMMETRIC 5D LVK REPORT (NG-v3)
+  Pipeline ID      : PQG_LVK_NG_v3
+  Generated (UTC)  : 2026-11-19 21:07:58 UTC
+  Total Runtime    : 37m 30s
+================================================================================
+
+1. PHYSICAL MODEL & SYMMETRIC 5D CALIBRATION ARCHITECTURE
+--------------------------------------------------------------------------------
+  Dispersion Ansatz:
+    DeltaPhi_PQG(f) = kappa_PQG * S_PQG(M_tot, chi_eff, D_L) * Psi_perp^(n)(f)
+    where Psi_perp^(n)(f) is Gram-Schmidt orthogonalized against {1, f, f^(-5/3)}
+    under the noise-weighted Whittle inner product <a|b> = 4 Re int [a b* / S_n] df.
+
+  NG-v3 Upgrades over NG-v2:
+    1) Inspiral-Safe Turn-On Tapering: Time-domain NRSur7dq4 ramp restricted
+       strictly to <= 32 samples (~31 ms), preserving 20-45 Hz inspiral phase.
+    2) Symmetric Stage-1 / Stage-2 Manifold: Stage-1 5D GR pre-calibration
+       (dMc/Mc, chi_eff, cos_iota, chi_p, d_eta) optimizes over the exact same
+       (psi, alpha_PN * f^(-5/3)) basis used in Stage-2 Bayesian integration.
+    3) Curated BBH Ensemble: N = 24 massive mergers (M_tot >= 55.0 M_sun,
+       q <= 3.85, SNR >= 14.0, p_astro >= 0.95) inside NRSur7dq4 domain.
+    4) Local Cache Verified: /home/pqg/.astropy/cache (101.38 GB) | Worker Errors: 0
+
+2. STAGE-1 SYMMETRIC 5D PRECESSING GR CALIBRATION TABLE
+--------------------------------------------------------------------------------
+  Event Name         Dets   M1_cat  M2_cat  M1_cal  M2_cal inc[rad]  chi_p  SNR_raw  SNR_cal   S_PQG
+  -----------------------------------------------------------------------------------------------------------
+  GW170814           H1+L1   30.90   24.90   38.26   22.11     1.21   0.22    10.21    22.14   0.843
+  GW230628_231200    H1+L1   32.50   27.00   38.01   22.24     1.21   0.45    14.97    16.96   1.178
+  GW240615_113620    H1+L1   34.00   26.40   41.68   23.68     0.55   0.45    43.16    51.74   0.993
+  GW230814_230901    L1      33.70   28.20   34.26   28.67     0.55   0.22    91.71    92.99   0.714
+  GW200311_115853    H1+L1   34.20   27.70   33.06   26.78     0.45   0.05     8.36     8.87   0.906
+  GW200129_065458    H1+L1   34.50   29.00   32.93   32.93     1.21   0.45     8.78    17.15   0.981
+  GW200112_155838    L1      35.60   28.30   44.25   25.42     0.55   0.00     5.33     6.69   1.065
+  GW150914           H1+L1   34.60   30.00   33.81   33.81     1.21   0.45    23.94    35.99   0.813
+  GW250114_082203    H1+L1   33.76   32.26   34.65   34.65     1.21   0.00   112.72   155.05   0.860
+  GW231206_233901    H1+L1   37.60   28.50   45.82   25.72     1.21   0.45    39.12    43.55   1.060
+  GW240621_195059    H1+L1   36.80   29.70   45.93   26.56     1.21   0.45    15.18    51.35   1.054
+  GW240919_061559    H1+L1   38.30   29.60   45.36   25.71     1.21   0.45    26.57    31.21   1.122
+  GW240920_124024    H1+L1   37.10   31.90   35.24   30.30     1.21   0.45    24.37    31.39   1.064
+  GW200224_222234    H1+L1   40.00   32.70   49.74   28.91     0.55   0.45    35.38    37.62   1.259
+  GW231226_101520    H1+L1   40.20   35.10   39.10   39.10     0.55   0.22    69.85    73.59   1.059
+  GW190521_074359    H1+L1   43.40   33.40   50.09   28.34     2.59   0.45     8.42     9.68   1.286
+  GW241127_061008    H1+L1   63.80   20.80   65.93   21.49     2.59   0.22    10.32    54.39   1.150
+  GW230914_111401    H1+L1   60.00   37.00   58.12   42.47     1.21   0.45    25.97    30.91   1.656
+  GW241225_082815    H1+L1   55.70   42.20   62.96   35.33     1.93   0.00    11.30    13.00   1.478
+  GW190519_153544    H1+L1   65.10   40.80   62.93   39.44     1.93   0.22     9.73    11.15   1.938
+  GW191109_010717    H1+L1   65.00   47.00   67.17   48.57     1.93   0.45    31.92    33.86   1.253
+  GW231028_153006    H1+L1   94.00   59.00  108.92   54.24     1.93   0.22    14.27    15.49   3.261
+  GW190521           H1+L1   98.40   57.20   91.91   61.89     1.93   0.45     5.80    17.23   2.159
+  GW231123_135430    H1+L1  137.00  101.00  164.50   90.96     0.55   0.45    11.23    14.58   3.357
+
+3. FULL ENSEMBLE: LVK O1-O4a ON-SOURCE STRAIN vs. PURE-GR OFF-SOURCE INJECTIONS
+--------------------------------------------------------------------------------
+  >>> ModelA_PQG_Quad_f2: Quadratic Lattice Dispersion: DeltaPhi_PQG(f) = kappa * S_PQG * Psi_perp^(2)(f) <<<
+  Band Label               |  REAL lnB REAL Z_lnB REAL Z_RMS REAL r(S)         REAL 95% CI |  NULL lnB NULL Z_lnB NULL 0inCI
+  ----------------------------------------------------------------------------------------------------------------------------
+  Band1_Inspiral_25_110Hz  |     -2.44      +2.12      +2.53    +0.883     [-0.049,-0.002] |     +8.00      +2.28         NO
+  Band2_Merger_45_220Hz    |     +8.17      +2.33      +2.21    +0.065     [-0.049,-0.026] |     -4.32      +1.60         NO
+  Band3_HighFreq_65_256Hz  |     -4.31      +3.23      +3.46    +0.185     [-0.024,-0.001] |     -4.32      +1.60         NO
+  Band4_FullBand_20_256Hz  |   +259.51      +2.61      +2.24    +0.253     [-0.149,-0.126] |     -4.32      +2.17         NO
+
+  >>> ModelB_PQG_Cubic_f3: Cubic LV Lattice Dispersion: DeltaPhi_PQG(f) = kappa * S_PQG * Psi_perp^(3)(f) <<<
+  Band Label               |  REAL lnB REAL Z_lnB REAL Z_RMS REAL r(S)         REAL 95% CI |  NULL lnB NULL Z_lnB NULL 0inCI
+  ----------------------------------------------------------------------------------------------------------------------------
+  Band1_Inspiral_25_110Hz  |     -3.64      +2.07      +2.58    +0.889     [-0.048,-0.001] |     +9.02      +2.28         NO
+  Band2_Merger_45_220Hz    |     +8.01      +2.46      +2.29    +0.047     [-0.049,-0.026] |     -4.32      +1.60         NO
+  Band3_HighFreq_65_256Hz  |     -4.32      +3.03      +3.25    +0.179     [-0.024,-0.001] |     -4.32      +1.62         NO
+  Band4_FullBand_20_256Hz  |   +211.20      +2.51      +2.19    +0.180     [-0.149,-0.108] |     -4.32      +2.17         NO
+
+4. INTERIOR-MINIMUM SUBSET (EXCLUDING PRIOR-RAILING |kappa| > 1.40 rad)
+--------------------------------------------------------------------------------
+  >>> ModelA_PQG_Quad_f2 (Interior-Minimum Events Only) <<<
+  Band Label               | N_ok  REAL lnB REAL Z_lnB REAL r(S)         REAL 95% CI | N_ok  NULL lnB NULL Z_lnB NULL 0inCI
+  ----------------------------------------------------------------------------------------------------------------------------
+  Band1_Inspiral_25_110Hz  |   22     -2.78      +2.05    +0.882     [-0.049,-0.002] |   24     +8.00      +2.28         NO
+  Band2_Merger_45_220Hz    |   23     +7.64      +2.23    +0.065     [-0.049,-0.026] |   24     -4.32      +1.60         NO
+  Band3_HighFreq_65_256Hz  |   22     -4.32      +2.87    +0.182     [-0.024,-0.001] |   24     -4.32      +1.60         NO
+  Band4_FullBand_20_256Hz  |   19   +229.23      +3.37    -0.366     [-0.149,-0.125] |   24     -4.32      +2.17         NO
+
+  >>> ModelB_PQG_Cubic_f3 (Interior-Minimum Events Only) <<<
+  Band Label               | N_ok  REAL lnB REAL Z_lnB REAL r(S)         REAL 95% CI | N_ok  NULL lnB NULL Z_lnB NULL 0inCI
+  ----------------------------------------------------------------------------------------------------------------------------
+  Band1_Inspiral_25_110Hz  |   17     -3.52      +1.44    +0.050     [-0.048,-0.001] |   24     +9.02      +2.28         NO
+  Band2_Merger_45_220Hz    |   21     +7.29      +2.35    +0.052     [-0.049,-0.026] |   24     -4.32      +1.60         NO
+  Band3_HighFreq_65_256Hz  |   21     -4.31      +2.65    +0.174     [-0.024,-0.001] |   24     -4.32      +1.62         NO
+  Band4_FullBand_20_256Hz  |   21   +172.43      +3.62    -0.104     [-0.124,-0.101] |   24     -4.32      +2.17         NO
+
+5. AUTOMATED FALSIFICATION & SYSTEMATICS VERDICT
+--------------------------------------------------------------------------------
+  [ModelA_PQG_Quad_f2]
+    - Pure-GR Null-Test     : FAIL (Residual systematics in Pure-GR injections)
+    - High-Freq PQG Check   : HighFreq Z_lnB = +3.23, FullBand Z_lnB = +2.61, r(S_PQG, lnB) = +0.253
+    - Scientific Verdict    : INCONCLUSIVE / RESIDUAL SYSTEMATICS — Review interior-minimum subset in Section 4.
+
+  [ModelB_PQG_Cubic_f3]
+    - Pure-GR Null-Test     : FAIL (Residual systematics in Pure-GR injections)
+    - High-Freq PQG Check   : HighFreq Z_lnB = +3.03, FullBand Z_lnB = +2.51, r(S_PQG, lnB) = +0.180
+    - Scientific Verdict    : INCONCLUSIVE / RESIDUAL SYSTEMATICS — Review interior-minimum subset in Section 4.
+
+6. EVENT-LEVEL BAYES FACTORS (FULL-BAND 20-256 Hz, MODEL A QUADRATIC)
+--------------------------------------------------------------------------------
+  GW240920_124024    | S_PQG= 1.06 | ON-SRC: lnB=+1041.52, kappa=-1.500 [RAIL] | GR-INJ: lnB=  +8.56, kappa=-0.078       
+  GW231123_135430    | S_PQG= 3.36 | ON-SRC: lnB=+601.77, kappa=-1.500 [RAIL] | GR-INJ: lnB= +65.49, kappa=+0.121       
+  GW200129_065458    | S_PQG= 0.98 | ON-SRC: lnB=+285.09, kappa=+1.263        | GR-INJ: lnB=  -2.33, kappa=+0.011       
+  GW231028_153006    | S_PQG= 3.26 | ON-SRC: lnB=+158.47, kappa=-1.500 [RAIL] | GR-INJ: lnB=  +8.00, kappa=+0.037       
+  GW250114_082203    | S_PQG= 0.86 | ON-SRC: lnB=+140.83, kappa=-0.138        | GR-INJ: lnB= +98.44, kappa=-0.122       
+  GW190521           | S_PQG= 2.16 | ON-SRC: lnB=+134.37, kappa=+1.402 [RAIL] | GR-INJ: lnB=  -3.95, kappa=-0.015       
+  GW231226_101520    | S_PQG= 1.06 | ON-SRC: lnB=+111.20, kappa=-0.267        | GR-INJ: lnB=  +6.72, kappa=+0.048       
+  GW240615_113620    | S_PQG= 0.99 | ON-SRC: lnB= +81.82, kappa=-0.371        | GR-INJ: lnB=+147.48, kappa=-0.802       
+  GW230814_230901    | S_PQG= 0.71 | ON-SRC: lnB= +80.91, kappa=-0.217        | GR-INJ: lnB=  +9.49, kappa=+0.071       
+  GW240919_061559    | S_PQG= 1.12 | ON-SRC: lnB= +68.77, kappa=-0.491        | GR-INJ: lnB=  -3.01, kappa=-0.011       
+  GW230628_231200    | S_PQG= 1.18 | ON-SRC: lnB= +49.17, kappa=-1.420 [RAIL] | GR-INJ: lnB=  -2.99, kappa=-0.009       
+  GW150914           | S_PQG= 0.81 | ON-SRC: lnB= +46.26, kappa=+0.750        | GR-INJ: lnB=  -0.19, kappa=-0.066       
+  GW241127_061008    | S_PQG= 1.15 | ON-SRC: lnB= +45.84, kappa=+0.209        | GR-INJ: lnB= +92.35, kappa=+0.339       
+  GW231206_233901    | S_PQG= 1.06 | ON-SRC: lnB= +31.24, kappa=-0.212        | GR-INJ: lnB=  -3.13, kappa=-0.021       
+  GW200224_222234    | S_PQG= 1.26 | ON-SRC: lnB= +24.27, kappa=-0.204        | GR-INJ: lnB=  -3.27, kappa=-0.019       
+  GW170814           | S_PQG= 0.84 | ON-SRC: lnB= +23.70, kappa=+0.415        | GR-INJ: lnB=  -2.67, kappa=-0.006       
+  GW240621_195059    | S_PQG= 1.05 | ON-SRC: lnB= +21.49, kappa=+0.151        | GR-INJ: lnB=  -0.97, kappa=+0.022       
+  GW190519_153544    | S_PQG= 1.94 | ON-SRC: lnB= +13.86, kappa=+0.872        | GR-INJ: lnB=  -2.36, kappa=-0.035       
+  GW241225_082815    | S_PQG= 1.48 | ON-SRC: lnB= +12.03, kappa=+0.447        | GR-INJ: lnB= +14.67, kappa=+0.079       
+  GW191109_010717    | S_PQG= 1.25 | ON-SRC: lnB=  +8.42, kappa=-0.230        | GR-INJ: lnB=  +8.16, kappa=-0.152       
+  GW230914_111401    | S_PQG= 1.66 | ON-SRC: lnB=  +5.10, kappa=+0.072        | GR-INJ: lnB=  -2.56, kappa=-0.034       
+  GW200112_155838    | S_PQG= 1.06 | ON-SRC: lnB=  +4.56, kappa=+0.939        | GR-INJ: lnB=  -2.94, kappa=-0.003       
+  GW190521_074359    | S_PQG= 1.29 | ON-SRC: lnB=  +2.54, kappa=+0.224        | GR-INJ: lnB=  -1.44, kappa=-0.042       
+  GW200311_115853    | S_PQG= 0.91 | ON-SRC: lnB=  +1.62, kappa=+0.441        | GR-INJ: lnB=  +0.12, kappa=+0.056       
+
+8. GENERATED ARTIFACTS
+--------------------------------------------------------------------------------
+  -> plots_PQG_LVK_NG_v3/1_NRSur7dq4_bayes_and_zscore.png
+  -> plots_PQG_LVK_NG_v3/2_NRSur7dq4_kappa_posteriors.png
+  -> results_PQG_LVK_NG_v3.json
+================================================================================

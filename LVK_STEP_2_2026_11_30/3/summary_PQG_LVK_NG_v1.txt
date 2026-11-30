@@ -1,0 +1,132 @@
+================================================================================
+  PROJNOWEAN QUANTUM GRAVITY (PQG) — NEXT-GENERATION LVK PIPELINE REPORT (NG-v1)
+  Pipeline ID      : PQG_LVK_NG_v1
+  Generated (UTC)  : 2026-11-19 17:06:29 UTC
+  Total Runtime    : 7h 16m 13s
+================================================================================
+
+1. EXECUTIVE OVERVIEW & PHYSICAL METHODOLOGY (FOR PHYSICISTS & AI)
+--------------------------------------------------------------------------------
+  What this pipeline tests:
+    Projnowean Quantum Gravity (PQG) models spacetime as a discrete {4,3,4} cubic
+    phase-linked spring lattice with Planck-scale spacing a ~ l_P. While the
+    long-wavelength infrared limit reproduces classical General Relativity (GR),
+    high-frequency gravitational waves experience frequency-dependent lattice
+    dispersion: DeltaPhi_PQG(f) = kappa * S_PQG(M, chi_eff, D_L) * B_ortho(f).
+
+  Key upgrades over v9:
+    1) Pure NRSur7dq4 Engine: Full 7D precessing Numerical Relativity surrogate
+       used exclusively for both template calibration and Pure-GR null injections.
+    2) PQG-Targeted Event Curation: Curated N = 24 massive BBH mergers
+       (M_tot >= 55.0 M_sun, q <= 3.85, SNR >= 14.0, p_astro >= 0.95)
+       to maximize high-frequency PQG dispersion signal while staying strictly
+       inside the ~4300 M NRSur7dq4 duration domain.
+    3) True LIGO Detector Geometry: Uses pycbc.detector.Detector('H1') and ('L1')
+       antenna patterns (F_+, F_x) and physical Earth-rotation time delays.
+    4) Occam Penalty & Z-Factor Metrics: Applies a Gaussian Occam prior
+       N(kappa | 0, sigma^2) to prevent parameter-volume Bayes factor inflation,
+       and reports both Z_RMS (residual reduction Z-score) and Z_lnB (ensemble
+       event Bayes-factor Z-score, robust against single-event outliers).
+    5) Single-Pass Joint Null-Test: Every event is paired with an off-source
+       (t_trigger -64 s) real H1/L1 noise realization injected with a
+       randomized precessing Pure-GR (kappa_true = 0) NRSur7dq4 signal.
+    6) Local Cache Verified: /home/pqg/.astropy/cache (101.37 GB) | Worker Errors: 0
+
+2. CURATED ASTROPHYSICAL EVENT SAMPLE & STAGE-1 3D GR CALIBRATION
+--------------------------------------------------------------------------------
+  Event Name         Dets   M1_cat  M2_cat  M1_cal  M2_cal  dMc[%]  SNR_raw  SNR_cal   S_PQG
+  --------------------------------------------------------------------------------------------------
+  GW170814           H1+L1   30.90   24.90   35.69   23.36   +3.75     9.61    12.98   0.830
+  GW230628_231200    H1+L1   32.50   27.00   35.63   23.69   -2.25    11.10    15.21   1.165
+  GW240615_113620    H1+L1   34.00   26.40   43.43   23.58   +6.00    40.78    48.22   1.010
+  GW230814_230901    L1      33.70   28.20   35.72   29.89   +6.00    83.09    93.91   0.782
+  GW200311_115853    H1+L1   34.20   27.70   34.46   27.91   +0.75     7.89     8.44   0.932
+  GW200129_065458    H1+L1   34.50   29.00   45.46   25.46   +6.75     8.26     9.13   1.033
+  GW200112_155838    L1      35.60   28.30   37.43   24.32   -5.25     5.50     5.97   0.979
+  GW150914           H1+L1   34.60   30.00   40.76   27.60   +3.75    15.68    30.15   0.819
+  GW250114_082203    H1+L1   33.76   32.26   46.12   26.55   +5.25    50.48   157.91   0.835
+  GW231206_233901    H1+L1   37.60   28.50   48.07   25.79   +6.75    36.79    42.13   1.084
+  GW240621_195059    H1+L1   36.80   29.70   32.28   32.28   -2.25    12.57    15.28   1.096
+  GW240919_061559    H1+L1   38.30   29.60   48.52   26.28   +5.25    23.29    30.01   1.163
+  GW240920_124024    H1+L1   37.10   31.90   35.43   30.46   -4.50    21.59    25.98   1.068
+  GW200224_222234    H1+L1   40.00   32.70   52.23   28.97   +6.75    33.20    37.45   1.288
+  GW231226_101520    H1+L1   40.20   35.10   53.68   30.41   +6.75    66.96    74.18   1.114
+  GW190521_074359    H1+L1   43.40   33.40   36.87   36.87   -3.00     6.88     9.36   1.231
+  GW241127_061008    H1+L1   63.80   20.80   67.63   22.05   +6.00     6.68    45.91   1.094
+  GW230914_111401    H1+L1   60.00   37.00   66.63   36.11   +3.75    16.79    29.53   1.681
+  GW241225_082815    H1+L1   55.70   42.20   65.20   34.98   -2.25    10.54    11.36   1.497
+  GW190519_153544    H1+L1   65.10   40.80   65.59   41.11   +0.75     9.70    10.36   2.098
+  GW191109_010717    H1+L1   65.00   47.00   75.13   46.00   +6.00    31.62    33.24   1.293
+  GW231028_153006    H1+L1   94.00   59.00  106.06   58.32   +5.25    11.98    12.54   3.278
+  GW190521           H1+L1   98.40   57.20  110.34   56.90   +5.25     5.09     6.58   2.437
+  GW231123_135430    H1+L1  137.00  101.00  164.19   86.86   +0.75     9.06    11.51   3.316
+
+3. SIDE-BY-SIDE COMPARISON: ASTROPHYSICAL DATA vs. PURE-GR NULL-TEST
+--------------------------------------------------------------------------------
+  Interpretation Guide:
+    * For PQG to be supported cleanly: REAL data should show positive Z_lnB (> +3),
+      positive Occam-penalized ln B_glob (> +5), positive r(S_PQG, ln B_i) (> +0.5),
+      especially in Merger/HighFreq bands, WHILE the NULL-TEST shows ln B_glob <= 0,
+      |Z_lnB| < 2, and 0 in the 95% CI ('YES').
+
+  >>> ModelA_PQG_Quad_f2: PQG Lattice Quadratic Dispersion (DeltaPhi ~ kappa * S_PQG * f^2 _|_ {1, f, f^-5/3}) <<<
+  Band Label               |  REAL lnB REAL Z_lnB REAL Z_RMS REAL r(S)         REAL 95% CI |  NULL lnB NULL Z_lnB NULL 0inCI
+  ----------------------------------------------------------------------------------------------------------------------------
+  Band1_Inspiral_25_110Hz  |     -3.85      +2.35      +2.54    +0.800     [-0.032,-0.001] |     +2.39      +2.07         NO
+  Band2_Merger_45_220Hz    |     -3.67      +3.03      +2.98    +0.133     [-0.016,+0.016] |     +3.36      +1.84         NO
+  Band3_HighFreq_65_256Hz  |    +24.10      +3.06      +3.36    +0.243     [+0.021,+0.050] |     -4.09      +1.60         NO
+  Band4_FullBand_20_256Hz  |    +36.77      +2.85      +2.59    +0.520     [-0.064,-0.034] |     -4.71      +1.95         NO
+
+  >>> ModelB_PQG_Cubic_f3: PQG Lattice Cubic LV Dispersion (DeltaPhi ~ kappa * S_PQG * f^3 _|_ {1, f, f^-5/3}) <<<
+  Band Label               |  REAL lnB REAL Z_lnB REAL Z_RMS REAL r(S)         REAL 95% CI |  NULL lnB NULL Z_lnB NULL 0inCI
+  ----------------------------------------------------------------------------------------------------------------------------
+  Band1_Inspiral_25_110Hz  |     -4.36      +2.26      +2.57    +0.826     [-0.031,-0.000] |     +1.56      +2.05         NO
+  Band2_Merger_45_220Hz    |     -2.06      +3.02      +2.95    +0.069     [-0.013,+0.016] |     +2.62      +1.81         NO
+  Band3_HighFreq_65_256Hz  |    +22.99      +3.04      +3.33    +0.205     [+0.020,+0.050] |     -3.37      +1.79         NO
+  Band4_FullBand_20_256Hz  |    +22.89      +2.80      +2.60    +0.427     [-0.050,-0.034] |     -4.72      +1.93         NO
+
+4. AUTOMATED FALSIFICATION & SYSTEMATICS VERDICT
+--------------------------------------------------------------------------------
+  [ModelA_PQG_Quad_f2]
+    - Null-Test Calibration : FAIL (False-positive bias detected in Pure-GR injections)
+    - High-Freq PQG Check   : HighFreq Z_lnB = +3.06, FullBand Z_lnB = +2.85, r(S_PQG, lnB) = +0.520
+    - Scientific Verdict    : INCONCLUSIVE / PIPELINE BIAS — Null-Test exhibited non-zero drift; tighten calibration.
+
+  [ModelB_PQG_Cubic_f3]
+    - Null-Test Calibration : FAIL (False-positive bias detected in Pure-GR injections)
+    - High-Freq PQG Check   : HighFreq Z_lnB = +3.04, FullBand Z_lnB = +2.80, r(S_PQG, lnB) = +0.427
+    - Scientific Verdict    : INCONCLUSIVE / PIPELINE BIAS — Null-Test exhibited non-zero drift; tighten calibration.
+
+5. EVENT-LEVEL BAYES FACTORS (FULL-BAND 20-256 Hz, MODEL A QUADRATIC)
+--------------------------------------------------------------------------------
+  GW240920_124024    | S_PQG= 1.07 | REAL: lnB=+712.46, kappa=-1.500 | NULL: lnB=  +7.71, kappa=-0.064
+  GW231123_135430    | S_PQG= 3.32 | REAL: lnB=+561.08, kappa=-1.474 | NULL: lnB= +41.77, kappa=-0.063
+  GW231028_153006    | S_PQG= 3.28 | REAL: lnB=+428.84, kappa=-1.500 | NULL: lnB=  +9.74, kappa=+0.028
+  GW200129_065458    | S_PQG= 1.03 | REAL: lnB=+288.00, kappa=+1.491 | NULL: lnB=  -1.53, kappa=+0.022
+  GW190521           | S_PQG= 2.44 | REAL: lnB=+163.95, kappa=+1.458 | NULL: lnB=  -0.57, kappa=-0.034
+  GW240621_195059    | S_PQG= 1.10 | REAL: lnB=+153.51, kappa=-1.500 | NULL: lnB=  -2.86, kappa=-0.026
+  GW231226_101520    | S_PQG= 1.11 | REAL: lnB= +46.09, kappa=-0.124 | NULL: lnB=  +2.51, kappa=+0.034
+  GW170814           | S_PQG= 0.83 | REAL: lnB= +38.74, kappa=+0.598 | NULL: lnB=  -2.88, kappa=-0.000
+  GW230628_231200    | S_PQG= 1.16 | REAL: lnB= +36.88, kappa=-1.417 | NULL: lnB=  -2.69, kappa=-0.027
+  GW241127_061008    | S_PQG= 1.09 | REAL: lnB= +33.11, kappa=+0.190 | NULL: lnB=+182.99, kappa=+0.314
+  GW240919_061559    | S_PQG= 1.16 | REAL: lnB= +32.66, kappa=-0.258 | NULL: lnB=+105.71, kappa=+0.706
+  GW231206_233901    | S_PQG= 1.08 | REAL: lnB= +30.52, kappa=-0.194 | NULL: lnB=  -2.99, kappa=-0.021
+  GW191109_010717    | S_PQG= 1.29 | REAL: lnB= +28.45, kappa=-0.320 | NULL: lnB=  +5.84, kappa=-0.115
+  GW240615_113620    | S_PQG= 1.01 | REAL: lnB= +25.72, kappa=-0.292 | NULL: lnB= +76.89, kappa=-1.035
+  GW190519_153544    | S_PQG= 2.10 | REAL: lnB= +22.36, kappa=+0.707 | NULL: lnB=  -2.47, kappa=-0.028
+  GW230914_111401    | S_PQG= 1.68 | REAL: lnB= +19.96, kappa=+0.160 | NULL: lnB=  +2.05, kappa=-0.071
+  GW150914           | S_PQG= 0.82 | REAL: lnB= +19.84, kappa=+0.740 | NULL: lnB=  -2.85, kappa=+0.005
+  GW200224_222234    | S_PQG= 1.29 | REAL: lnB= +18.86, kappa=-0.161 | NULL: lnB=  +1.75, kappa=+0.043
+  GW200112_155838    | S_PQG= 0.98 | REAL: lnB=  +9.37, kappa=+0.819 | NULL: lnB=  +0.74, kappa=-0.077
+  GW230814_230901    | S_PQG= 0.78 | REAL: lnB=  +6.00, kappa=-0.071 | NULL: lnB=  +3.34, kappa=-0.092
+  GW241225_082815    | S_PQG= 1.50 | REAL: lnB=  +4.67, kappa=-0.177 | NULL: lnB=  -0.72, kappa=+0.042
+  GW200311_115853    | S_PQG= 0.93 | REAL: lnB=  +3.89, kappa=+0.488 | NULL: lnB=  -1.84, kappa=+0.033
+  GW190521_074359    | S_PQG= 1.23 | REAL: lnB=  +0.25, kappa=+0.153 | NULL: lnB=  +2.94, kappa=-0.064
+  GW250114_082203    | S_PQG= 0.83 | REAL: lnB=  -1.62, kappa=+0.008 | NULL: lnB=  +0.34, kappa=+0.011
+
+7. GENERATED ARTIFACTS
+--------------------------------------------------------------------------------
+  -> plots_PQG_LVK_NG_v1/1_real_vs_null_bayes_and_zfactor.png
+  -> plots_PQG_LVK_NG_v1/2_real_vs_null_kappa_posteriors.png
+  -> results_PQG_LVK_NG_v1.json
+================================================================================

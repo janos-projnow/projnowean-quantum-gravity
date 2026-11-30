@@ -1,0 +1,137 @@
+================================================================================
+  PROJNOWEAN QUANTUM GRAVITY (PQG) — IN-SILICO GR INJECTION NULL-TEST (v7)
+  Pipeline ID : PQG_LVK_v7_NULL_TEST
+  Generated   : 2026-11-16 23:45:42 | Runtime: 1h 08m 55s
+================================================================================
+
+1. NULL-TEST DESIGN & FALSIFICATION CRITERIA (v7 TWO-STAGE PIPELINE)
+--------------------------------------------------------------------------------
+  * Ground Truth     : Pure General Relativity (kappa_true = 0.0 rad, zero dispersion)
+  * Injected Jitter  : Random phi_true in [-pi, pi], dt_true in [-4, +4] ms,
+                       dMc_true in [-1.5%, +1.5%], dChi_true in [-0.05, +0.05]
+  * Stage-1 Fit      : Full 2D+fine (dMc/Mc, d_chi) GR pre-calibration active
+  * Mode 1           : REAL_NOISE_GR_INJ (Pure GR injected into signal-free LIGO noise)
+  * Mode 2           : COLORED_GAUSS_GR_INJ (Pure GR injected into stationary Welch-PSD noise)
+  * Curated Events   : N = 25 events (matched to v7 catalog parameters & SNRs)
+  * Offline Cache    : /home/pqg/.astropy/cache (101.37 GB pre-warmed & reused)
+  * Worker Errors    : 6 failed tasks
+  * Pass Criterion   : 0.0 inside 95% credible interval OR global_ln_B < 5.0
+
+2. NULL RESULTS — REAL_NOISE_GR_INJ | ModelA_OrthoQuad_f2 (Chirp-Calibrated Orthogonalized Quadratic Lattice Dispersion (f^2 _|_ {1, f, f^-5/3}))
+--------------------------------------------------------------------------------
+  >>> APPROXIMANT: IMRPhenomD <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0313          [-0.061, -0.002]        NO     43.5    +0.622  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     48.0    +0.680  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     49.0    +0.707  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     52.0    +0.673  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXAS <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     42.6    +0.632  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     46.6    +0.536  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     47.7    +0.367  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     50.2    +0.639  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXHM <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     43.8    +0.723  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     47.5    +0.684  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     48.1    +0.441  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     50.7    +0.651  CLEAN (PASS)
+
+3. NULL RESULTS — REAL_NOISE_GR_INJ | ModelB_OrthoCubic_f3 (Chirp-Calibrated Orthogonalized Cubic Propagation LV Dispersion (f^3 _|_ {1, f, f^-5/3}))
+--------------------------------------------------------------------------------
+  >>> APPROXIMANT: IMRPhenomD <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          +4.577          -0.0750          [-0.099, -0.051]        NO     43.5    +0.696  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     48.0    +0.668  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     49.0    +0.706  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     52.0    +0.675  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXAS <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     42.6    +0.645  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     46.6    +0.455  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     47.7    +0.277  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     50.2    +0.664  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXHM <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     43.8    +0.712  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     47.5    +0.668  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     48.1    +0.442  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.577          -0.0221          [-0.049, +0.038]       YES     50.7    +0.643  CLEAN (PASS)
+
+4. NULL RESULTS — COLORED_GAUSS_GR_INJ | ModelA_OrthoQuad_f2 (Chirp-Calibrated Orthogonalized Quadratic Lattice Dispersion (f^2 _|_ {1, f, f^-5/3}))
+--------------------------------------------------------------------------------
+  >>> APPROXIMANT: IMRPhenomD <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     41.3    -0.246  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     46.0    -0.112  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     47.7    -0.145  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     49.3    +0.060  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXAS <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     42.0    +0.095  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     46.6    +0.073  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     48.4    -0.293  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     50.0    -0.067  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXHM <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     41.3    -0.308  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0312          [-0.061, -0.002]        NO     46.5    -0.351  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     48.3    -0.283  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0312          [-0.061, -0.002]        NO     50.0    -0.240  CLEAN (PASS)
+
+5. NULL RESULTS — COLORED_GAUSS_GR_INJ | ModelB_OrthoCubic_f3 (Chirp-Calibrated Orthogonalized Cubic Propagation LV Dispersion (f^3 _|_ {1, f, f^-5/3}))
+--------------------------------------------------------------------------------
+  >>> APPROXIMANT: IMRPhenomD <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     41.3    -0.232  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     46.0    -0.113  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     47.7    -0.166  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     49.3    +0.124  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXAS <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     42.0    +0.306  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     46.6    +0.403  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     48.4    -0.240  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     50.0    +0.142  CLEAN (PASS)
+
+  >>> APPROXIMANT: IMRPhenomXHM <<<
+  Band Label               Spur. lnB  kappa_med [rad]              95% CI [rad]  0 in CI?  MeanSNR  r(S,lnB)       Verdict
+  -------------------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     41.3    -0.316  CLEAN (PASS)
+  Band2_Mid_30_192Hz          -4.787          -0.0250          [-0.049, -0.001]        NO     46.5    -0.373  CLEAN (PASS)
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     48.3    -0.306  CLEAN (PASS)
+  Band4_Wide_20_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO     50.0    -0.251  CLEAN (PASS)
+
+6. EXECUTION WARNINGS / SKIPPED TASKS
+--------------------------------------------------------------------------------
+  - GW230814_230901 (IMRPhenomD | REAL_NOISE_GR_INJ): Empty or completely non-finite strain segment (H1_psd_pre)
+  - GW230814_230901 (IMRPhenomXAS | REAL_NOISE_GR_INJ): Empty or completely non-finite strain segment (H1_psd_pre)
+  - GW230814_230901 (IMRPhenomXHM | REAL_NOISE_GR_INJ): Empty or completely non-finite strain segment (H1_psd_pre)
+  - GW230814_230901 (IMRPhenomD | COLORED_GAUSS_GR_INJ): Empty or completely non-finite strain segment (H1_psd_pre)
+  - GW230814_230901 (IMRPhenomXAS | COLORED_GAUSS_GR_INJ): Empty or completely non-finite strain segment (H1_psd_pre)
+  - GW230814_230901 (IMRPhenomXHM | COLORED_GAUSS_GR_INJ): Empty or completely non-finite strain segment (H1_psd_pre)
+
+7. GENERATED NULL-TEST DIAGNOSTIC PLOTS
+--------------------------------------------------------------------------------
+  -> plots_PQG_LVK_v7_NULL_TEST/1_null_test_bayes_factors_v7.png
+  -> plots_PQG_LVK_v7_NULL_TEST/2_null_test_kappa_posteriors_v7.png
+================================================================================

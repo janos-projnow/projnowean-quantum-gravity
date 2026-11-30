@@ -1,0 +1,258 @@
+================================================================================
+  PROJNOWEAN QUANTUM GRAVITY (PQG) — CHIRP-MASS CALIBRATED ANALYSIS (v7)
+  Pipeline ID : PQG_LVK_v7_ChirpCalib_Ortho
+  Generated   : 2026-11-16 21:41:21 | Runtime: 34m 24s
+================================================================================
+
+1. ARCHITECTURAL & STATISTICAL ADVANCES IN v7
+--------------------------------------------------------------------------------
+  * Stage-1 GR Fit   : Pure-GR (kappa=0) 2D+fine (dMc/Mc, d_chi) calibration per event
+  * Higher Harmonics : Includes IMRPhenomXHM alongside IMRPhenomD & IMRPhenomXAS
+  * Sub-Sample Time  : 4x zero-padded IFFT (~0.061 ms resolution in [-15, +15] ms)
+  * Orthogonal Basis : Fisher-weighted Gram-Schmidt orthogonalization _|_ {1, f, f^-5/3}
+  * PN Chirp Guard   : 15-point residual PN phase profiling in [-1.2, +1.2] rad
+  * Curated Subset   : N = 25 stratified BBH events (min SNR >= 13.0)
+  * Offline Cache    : /home/pqg/.astropy/cache (101.37 GB pre-warmed & reused)
+  * Worker Errors    : 3 failed tasks
+
+2. STAGE-1 PURE-GR CHIRP-MASS & SPIN CALIBRATION TABLE
+--------------------------------------------------------------------------------
+  Event Name          M1_cat  M2_cat  M1_cal  M2_cal  dMc[%]   dChi  SNR_raw  SNR_cal   S_PQG
+  ------------------------------------------------------------------------------------------------
+  GW240930_035959      25.50   11.20   26.47   11.63   +3.80  -0.12    10.81    13.54   0.659
+  GW230927_153832      21.70   16.60   22.03   16.85   +1.50  +0.12     8.38     8.73   0.821
+  GW241006_015333      24.60   20.30   24.60   20.30   +0.00  -0.08    18.16    20.09   0.919
+  GW241111_111552      25.30   20.50   25.68   20.81   +1.50  +0.08    17.73    18.11   0.995
+  GW230919_215712      27.30   21.40   27.85   21.83   +2.00  +0.12     9.22     9.50   1.067
+  GW241129_021832      30.40   23.00   30.40   23.00   +0.00  +0.04    12.89    13.40   1.228
+  GW170814             30.90   24.90   32.14   25.90   +4.00  -0.08     8.77     9.64   0.885
+  GW190828_063405      31.90   25.80   33.34   26.96   +4.50  -0.12     6.78     8.16   1.178
+  GW240615_113620      34.00   26.40   34.75   26.98   +2.20  -0.12    20.04    31.18   1.009
+  GW230814_230901      33.70   28.20     nan     nan     nan    nan      nan      nan   0.794
+  GW200129_065458      34.50   29.00   35.26   29.64   +2.20  -0.12     7.59     8.57   1.027
+  GW150914             34.60   30.00   33.32   28.89   -3.70  -0.12    11.21    12.12   0.811
+  GW250114_082203      33.76   32.26   35.28   33.71   +4.50  -0.12    15.14    42.94   0.851
+  GW231206_233901      37.60   28.50   38.01   28.81   +1.10  -0.12    34.67    37.95   1.069
+  GW240621_195059      36.80   29.70   37.35   30.15   +1.50  +0.08    13.43    14.96   1.173
+  GW240920_124024      37.10   31.90   37.36   32.12   +0.70  +0.12    22.67    31.43   1.173
+  GW200224_222234      40.00   32.70   41.36   33.81   +3.40  -0.12    30.04    35.21   1.291
+  GW231226_101520      40.20   35.10   40.92   35.73   +1.80  -0.12    67.46    70.62   1.104
+  GW190521_074359      43.40   33.40   41.71   32.10   -3.90  +0.08     6.67     9.37   1.280
+  GW241127_061008      63.80   20.80   60.93   19.86   -4.50  +0.12     6.63     7.69   1.226
+  GW230914_111401      60.00   37.00   62.34   38.44   +3.90  +0.00     9.22    12.08   1.859
+  GW241225_082815      55.70   42.20   58.21   44.10   +4.50  +0.12    10.52    10.86   1.607
+  GW191109_010717      65.00   47.00   67.40   48.74   +3.70  -0.08    20.28    29.84   1.362
+  GW231028_153006      94.00   59.00   89.77   56.34   -4.50  +0.12    10.15    13.73   3.193
+  GW231123_135430     137.00  101.00  143.16  105.54   +4.50  -0.12    11.98    12.49   3.485
+
+3. DISPERSION CHANNEL: ModelA_OrthoQuad_f2 — Chirp-Calibrated Orthogonalized Quadratic Lattice Dispersion (f^2 _|_ {1, f, f^-5/3})
+--------------------------------------------------------------------------------
+  >>> APPROXIMANT: IMRPhenomD <<<
+  Band Label               ln B_glob  kappa_med [rad]              95% CI [rad]  0 in CI?  r(S,lnB)   Gate   Z_RMS
+  ----------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          +6.987          -0.0937          [-0.123, -0.064]        NO    +0.808   PASS   +4.01
+  Band2_Mid_30_192Hz         +26.723          -0.1560          [-0.186, -0.126]        NO    +0.257   FAIL   +3.24
+  Band3_High_35_256Hz       +885.700          -0.8596          [-0.934, -0.755]        NO    +0.184   FAIL   +2.94
+  Band4_Wide_20_256Hz      +1823.324          -0.9688          [-0.998, -0.939]        NO    +0.073   FAIL   +2.93
+
+  >>> APPROXIMANT: IMRPhenomXAS <<<
+  Band Label               ln B_glob  kappa_med [rad]              95% CI [rad]  0 in CI?  r(S,lnB)   Gate   Z_RMS
+  ----------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz        +101.718          -0.1562          [-0.186, -0.127]        NO    +0.809   PASS   +3.79
+  Band2_Mid_30_192Hz         +99.630          -0.1562          [-0.186, -0.127]        NO    +0.675   PASS   +3.41
+  Band3_High_35_256Hz         -4.787          -0.0313          [-0.061, -0.002]        NO    +0.573   PASS   +3.06
+  Band4_Wide_20_256Hz       +178.973          -0.1563          [-0.186, -0.127]        NO    +0.614   PASS   +3.29
+
+  >>> APPROXIMANT: IMRPhenomXHM <<<
+  Band Label               ln B_glob  kappa_med [rad]              95% CI [rad]  0 in CI?  r(S,lnB)   Gate   Z_RMS
+  ----------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz         +71.029          -0.0938          [-0.123, -0.064]        NO    +0.805   PASS   +3.71
+  Band2_Mid_30_192Hz        +165.603          -0.1563          [-0.186, -0.127]        NO    +0.664   PASS   +3.50
+  Band3_High_35_256Hz         -4.787          -0.0313          [-0.061, -0.002]        NO    +0.551   PASS   +3.12
+  Band4_Wide_20_256Hz       +440.904          -0.2812          [-0.311, -0.252]        NO    +0.608   PASS   +3.49
+
+3. DISPERSION CHANNEL: ModelB_OrthoCubic_f3 — Chirp-Calibrated Orthogonalized Cubic Propagation LV Dispersion (f^3 _|_ {1, f, f^-5/3})
+--------------------------------------------------------------------------------
+  >>> APPROXIMANT: IMRPhenomD <<<
+  Band Label               ln B_glob  kappa_med [rad]              95% CI [rad]  0 in CI?  r(S,lnB)   Gate   Z_RMS
+  ----------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz          -1.360          +0.0161          [-0.094, +0.048]       YES    +0.855   PASS   +3.97
+  Band2_Mid_30_192Hz         +53.358          -0.1250          [-0.149, -0.101]        NO    +0.198   FAIL   +2.97
+  Band3_High_35_256Hz      +1174.305          -0.9750          [-0.999, -0.951]        NO    +0.125   FAIL   +2.47
+  Band4_Wide_20_256Hz      +2222.299          +1.8250          [+1.801, +1.849]        NO    +0.055   FAIL   +2.47
+
+  >>> APPROXIMANT: IMRPhenomXAS <<<
+  Band Label               ln B_glob  kappa_med [rad]              95% CI [rad]  0 in CI?  r(S,lnB)   Gate   Z_RMS
+  ----------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz         +87.290          -0.1250          [-0.149, -0.101]        NO    +0.855   PASS   +3.34
+  Band2_Mid_30_192Hz        +101.686          -0.1250          [-0.149, -0.101]        NO    +0.543   PASS   +3.02
+  Band3_High_35_256Hz         -4.787          -0.0250          [-0.049, -0.001]        NO    +0.426   FAIL   +2.67
+  Band4_Wide_20_256Hz       +126.037          -0.1668          [-0.198, -0.105]        NO    +0.567   PASS   +3.36
+
+  >>> APPROXIMANT: IMRPhenomXHM <<<
+  Band Label               ln B_glob  kappa_med [rad]              95% CI [rad]  0 in CI?  r(S,lnB)   Gate   Z_RMS
+  ----------------------------------------------------------------------------------------------------------------
+  Band1_Low_25_128Hz         +57.076          -0.1247          [-0.149, -0.101]        NO    +0.852   PASS   +3.33
+  Band2_Mid_30_192Hz        +151.657          -0.1750          [-0.199, -0.151]        NO    +0.525   PASS   +3.04
+  Band3_High_35_256Hz         -4.738          -0.0244          [-0.049, -0.000]        NO    +0.418   FAIL   +2.68
+  Band4_Wide_20_256Hz       +316.581          -0.2750          [-0.299, -0.251]        NO    +0.553   PASS   +3.43
+
+4. DETAILED PER-BAND & TOP EVENT BREAKDOWN
+--------------------------------------------------------------------------------
+  [ModelA_OrthoQuad_f2 | IMRPhenomD | Band1_Low_25_128Hz (25-128 Hz, pivot=65 Hz)]
+    Global ln Z_GR = -90509.994 | Global ln Z_PQG = -90503.006 | ln B_glob = +6.987
+    MAP kappa = -0.0625 rad | Median = -0.0937 rad | Mean GR SNR = 25.75 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW231123_135430(+778.24), GW231028_153006(+671.78), GW241127_061008(+442.62), GW240621_195059(+339.56), GW240920_124024(+251.66)
+    Top Disfavoring Events : GW231206_233901(+2.16), GW200224_222234(-2.51), GW240615_113620(-3.10)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomD | Band2_Mid_30_192Hz (30-192 Hz, pivot=90 Hz)]
+    Global ln Z_GR = -81130.700 | Global ln Z_PQG = -81103.977 | ln B_glob = +26.723
+    MAP kappa = -0.1250 rad | Median = -0.1560 rad | Mean GR SNR = 25.34 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW250114_082203(+2049.78), GW231123_135430(+882.33), GW231028_153006(+705.28), GW240920_124024(+645.30), GW241127_061008(+521.73)
+    Top Disfavoring Events : GW190828_063405(+4.39), GW231206_233901(+2.00), GW191109_010717(-4.16)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomD | Band3_High_35_256Hz (35-256 Hz, pivot=115 Hz)]
+    Global ln Z_GR = -77100.806 | Global ln Z_PQG = -76215.105 | ln B_glob = +885.700
+    MAP kappa = -0.8750 rad | Median = -0.8596 rad | Mean GR SNR = 24.25 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW250114_082203(+2466.41), GW231123_135430(+867.63), GW240920_124024(+766.34), GW231028_153006(+622.43), GW241127_061008(+354.97)
+    Top Disfavoring Events : GW200224_222234(+10.30), GW241006_015333(+4.53), GW191109_010717(-4.20)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomD | Band4_Wide_20_256Hz (20-256 Hz, pivot=85 Hz)]
+    Global ln Z_GR = -162022.924 | Global ln Z_PQG = -160199.600 | ln B_glob = +1823.324
+    MAP kappa = -0.9375 rad | Median = -0.9688 rad | Mean GR SNR = 24.33 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW250114_082203(+3143.48), GW240920_124024(+841.38), GW231123_135430(+686.37), GW231028_153006(+640.74), GW241127_061008(+585.50)
+    Top Disfavoring Events : GW190521_074359(+14.32), GW190828_063405(+2.25), GW191109_010717(-2.17)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXAS | Band1_Low_25_128Hz (25-128 Hz, pivot=65 Hz)]
+    Global ln Z_GR = -87089.521 | Global ln Z_PQG = -86987.803 | ln B_glob = +101.718
+    MAP kappa = -0.1250 rad | Median = -0.1562 rad | Mean GR SNR = 28.28 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW231123_135430(+899.73), GW231028_153006(+653.69), GW240621_195059(+467.99), GW240920_124024(+331.42), GW241225_082815(+229.88)
+    Top Disfavoring Events : GW150914(+0.01), GW240615_113620(-3.22), GW200224_222234(-3.23)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXAS | Band2_Mid_30_192Hz (30-192 Hz, pivot=90 Hz)]
+    Global ln Z_GR = -75343.199 | Global ln Z_PQG = -75243.570 | ln B_glob = +99.630
+    MAP kappa = -0.1250 rad | Median = -0.1562 rad | Mean GR SNR = 28.65 | Pos lnB Frac = 100.0%
+    Top Supporting Events  : GW231123_135430(+957.50), GW240920_124024(+852.23), GW231028_153006(+730.82), GW241127_061008(+494.37), GW240621_195059(+422.63)
+    Top Disfavoring Events : GW190828_063405(+5.67), GW241129_021832(+3.75), GW241006_015333(+1.42)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXAS | Band3_High_35_256Hz (35-256 Hz, pivot=115 Hz)]
+    Global ln Z_GR = -72124.344 | Global ln Z_PQG = -72129.132 | ln B_glob = -4.787
+    MAP kappa = +0.0000 rad | Median = -0.0313 rad | Mean GR SNR = 27.97 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW240920_124024(+939.95), GW231123_135430(+937.80), GW231028_153006(+579.45), GW250114_082203(+439.24), GW241127_061008(+323.92)
+    Top Disfavoring Events : GW191109_010717(+3.63), GW241129_021832(+0.05), GW241006_015333(-2.68)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXAS | Band4_Wide_20_256Hz (20-256 Hz, pivot=85 Hz)]
+    Global ln Z_GR = -156004.010 | Global ln Z_PQG = -155825.037 | ln B_glob = +178.973
+    MAP kappa = -0.1250 rad | Median = -0.1563 rad | Mean GR SNR = 28.41 | Pos lnB Frac = 83.3%
+    Top Supporting Events  : GW240920_124024(+860.56), GW231123_135430(+765.61), GW231028_153006(+687.92), GW241127_061008(+473.00), GW240621_195059(+351.08)
+    Top Disfavoring Events : GW241006_015333(-1.33), GW231226_101520(-3.83), GW250114_082203(-4.38)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXHM | Band1_Low_25_128Hz (25-128 Hz, pivot=65 Hz)]
+    Global ln Z_GR = -86981.987 | Global ln Z_PQG = -86910.958 | ln B_glob = +71.029
+    MAP kappa = -0.0625 rad | Median = -0.0938 rad | Mean GR SNR = 28.33 | Pos lnB Frac = 87.5%
+    Top Supporting Events  : GW231123_135430(+863.54), GW231028_153006(+670.68), GW240621_195059(+478.85), GW240920_124024(+327.17), GW241225_082815(+214.31)
+    Top Disfavoring Events : GW150914(-0.27), GW240615_113620(-3.15), GW200224_222234(-3.21)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXHM | Band2_Mid_30_192Hz (30-192 Hz, pivot=90 Hz)]
+    Global ln Z_GR = -75078.718 | Global ln Z_PQG = -74913.115 | ln B_glob = +165.603
+    MAP kappa = -0.1250 rad | Median = -0.1563 rad | Mean GR SNR = 28.74 | Pos lnB Frac = 100.0%
+    Top Supporting Events  : GW231123_135430(+948.71), GW240920_124024(+855.39), GW231028_153006(+698.19), GW241127_061008(+491.59), GW240621_195059(+410.71)
+    Top Disfavoring Events : GW191109_010717(+5.04), GW241129_021832(+3.61), GW241006_015333(+1.25)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXHM | Band3_High_35_256Hz (35-256 Hz, pivot=115 Hz)]
+    Global ln Z_GR = -72149.139 | Global ln Z_PQG = -72153.927 | ln B_glob = -4.787
+    MAP kappa = +0.0000 rad | Median = -0.0313 rad | Mean GR SNR = 27.95 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW231123_135430(+954.36), GW240920_124024(+925.46), GW231028_153006(+566.06), GW250114_082203(+538.87), GW241127_061008(+319.52)
+    Top Disfavoring Events : GW191109_010717(+1.30), GW241129_021832(+0.32), GW241006_015333(-2.66)
+
+  [ModelA_OrthoQuad_f2 | IMRPhenomXHM | Band4_Wide_20_256Hz (20-256 Hz, pivot=85 Hz)]
+    Global ln Z_GR = -156113.610 | Global ln Z_PQG = -155672.706 | ln B_glob = +440.904
+    MAP kappa = -0.2500 rad | Median = -0.2812 rad | Mean GR SNR = 28.32 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW240920_124024(+844.48), GW231123_135430(+780.71), GW231028_153006(+615.12), GW241127_061008(+474.49), GW240621_195059(+352.29)
+    Top Disfavoring Events : GW190828_063405(+1.67), GW241129_021832(-0.26), GW241006_015333(-1.19)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomD | Band1_Low_25_128Hz (25-128 Hz, pivot=65 Hz)]
+    Global ln Z_GR = -90509.994 | Global ln Z_PQG = -90511.354 | ln B_glob = -1.360
+    MAP kappa = +0.0500 rad | Median = +0.0161 rad | Mean GR SNR = 25.75 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW231123_135430(+853.60), GW231028_153006(+738.42), GW241127_061008(+368.73), GW240621_195059(+313.24), GW200129_065458(+214.27)
+    Top Disfavoring Events : GW231206_233901(+2.50), GW200224_222234(-2.20), GW240615_113620(-3.27)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomD | Band2_Mid_30_192Hz (30-192 Hz, pivot=90 Hz)]
+    Global ln Z_GR = -81130.700 | Global ln Z_PQG = -81077.342 | ln B_glob = +53.358
+    MAP kappa = -0.1000 rad | Median = -0.1250 rad | Mean GR SNR = 25.34 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW250114_082203(+2427.20), GW231123_135430(+968.24), GW240920_124024(+705.09), GW231028_153006(+590.24), GW241127_061008(+487.69)
+    Top Disfavoring Events : GW241006_015333(+8.92), GW231206_233901(+2.96), GW191109_010717(-4.25)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomD | Band3_High_35_256Hz (35-256 Hz, pivot=115 Hz)]
+    Global ln Z_GR = -77100.806 | Global ln Z_PQG = -75926.500 | ln B_glob = +1174.305
+    MAP kappa = -0.9500 rad | Median = -0.9750 rad | Mean GR SNR = 24.25 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW250114_082203(+2786.23), GW240920_124024(+836.51), GW231123_135430(+789.06), GW231028_153006(+545.79), GW241127_061008(+162.87)
+    Top Disfavoring Events : GW200224_222234(+8.72), GW241006_015333(+3.80), GW191109_010717(-4.15)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomD | Band4_Wide_20_256Hz (20-256 Hz, pivot=85 Hz)]
+    Global ln Z_GR = -162022.924 | Global ln Z_PQG = -159800.625 | ln B_glob = +2222.299
+    MAP kappa = +1.8500 rad | Median = +1.8250 rad | Mean GR SNR = 24.33 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW250114_082203(+3797.18), GW240920_124024(+1018.02), GW231028_153006(+704.57), GW231123_135430(+684.97), GW241127_061008(+510.96)
+    Top Disfavoring Events : GW190828_063405(+2.76), GW190521_074359(-1.03), GW191109_010717(-3.53)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXAS | Band1_Low_25_128Hz (25-128 Hz, pivot=65 Hz)]
+    Global ln Z_GR = -87089.521 | Global ln Z_PQG = -87002.231 | ln B_glob = +87.290
+    MAP kappa = -0.1000 rad | Median = -0.1250 rad | Mean GR SNR = 28.28 | Pos lnB Frac = 83.3%
+    Top Supporting Events  : GW231123_135430(+909.69), GW231028_153006(+772.06), GW240920_124024(+373.27), GW240621_195059(+300.99), GW200129_065458(+181.17)
+    Top Disfavoring Events : GW150914(-1.61), GW240615_113620(-2.69), GW200224_222234(-2.83)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXAS | Band2_Mid_30_192Hz (30-192 Hz, pivot=90 Hz)]
+    Global ln Z_GR = -75343.199 | Global ln Z_PQG = -75241.513 | ln B_glob = +101.686
+    MAP kappa = -0.1000 rad | Median = -0.1250 rad | Mean GR SNR = 28.65 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW240920_124024(+989.98), GW231123_135430(+849.44), GW231028_153006(+585.23), GW241127_061008(+559.51), GW240621_195059(+417.42)
+    Top Disfavoring Events : GW191109_010717(+4.71), GW241129_021832(+1.89), GW241006_015333(-0.86)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXAS | Band3_High_35_256Hz (35-256 Hz, pivot=115 Hz)]
+    Global ln Z_GR = -72124.344 | Global ln Z_PQG = -72129.132 | ln B_glob = -4.787
+    MAP kappa = +0.0000 rad | Median = -0.0250 rad | Mean GR SNR = 27.97 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW240920_124024(+1035.12), GW250114_082203(+940.73), GW231123_135430(+910.73), GW231028_153006(+575.25), GW241127_061008(+349.50)
+    Top Disfavoring Events : GW241129_021832(+2.25), GW191109_010717(+1.00), GW241006_015333(-3.15)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXAS | Band4_Wide_20_256Hz (20-256 Hz, pivot=85 Hz)]
+    Global ln Z_GR = -156004.010 | Global ln Z_PQG = -155877.973 | ln B_glob = +126.037
+    MAP kappa = -0.1500 rad | Median = -0.1668 rad | Mean GR SNR = 28.41 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW231123_135430(+901.88), GW240920_124024(+863.07), GW231028_153006(+569.85), GW241127_061008(+545.72), GW250114_082203(+400.05)
+    Top Disfavoring Events : GW241129_021832(+1.13), GW241006_015333(-1.24), GW231226_101520(-4.34)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXHM | Band1_Low_25_128Hz (25-128 Hz, pivot=65 Hz)]
+    Global ln Z_GR = -86981.987 | Global ln Z_PQG = -86924.911 | ln B_glob = +57.076
+    MAP kappa = -0.1000 rad | Median = -0.1247 rad | Mean GR SNR = 28.33 | Pos lnB Frac = 87.5%
+    Top Supporting Events  : GW231123_135430(+919.36), GW231028_153006(+746.35), GW240920_124024(+369.79), GW240621_195059(+293.65), GW200129_065458(+182.31)
+    Top Disfavoring Events : GW150914(-1.81), GW240615_113620(-2.63), GW200224_222234(-2.81)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXHM | Band2_Mid_30_192Hz (30-192 Hz, pivot=90 Hz)]
+    Global ln Z_GR = -75078.718 | Global ln Z_PQG = -74927.061 | ln B_glob = +151.657
+    MAP kappa = -0.1500 rad | Median = -0.1750 rad | Mean GR SNR = 28.74 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW240920_124024(+1005.69), GW231123_135430(+823.87), GW231028_153006(+564.16), GW241127_061008(+556.61), GW240621_195059(+414.44)
+    Top Disfavoring Events : GW191109_010717(+1.98), GW241129_021832(+1.77), GW241006_015333(-0.98)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXHM | Band3_High_35_256Hz (35-256 Hz, pivot=115 Hz)]
+    Global ln Z_GR = -72149.139 | Global ln Z_PQG = -72153.877 | ln B_glob = -4.738
+    MAP kappa = +0.0000 rad | Median = -0.0244 rad | Mean GR SNR = 27.95 | Pos lnB Frac = 91.7%
+    Top Supporting Events  : GW240920_124024(+1013.62), GW250114_082203(+908.57), GW231123_135430(+851.21), GW231028_153006(+576.91), GW241127_061008(+347.83)
+    Top Disfavoring Events : GW241129_021832(+2.57), GW191109_010717(-0.49), GW241006_015333(-3.14)
+
+  [ModelB_OrthoCubic_f3 | IMRPhenomXHM | Band4_Wide_20_256Hz (20-256 Hz, pivot=85 Hz)]
+    Global ln Z_GR = -156113.610 | Global ln Z_PQG = -155797.029 | ln B_glob = +316.581
+    MAP kappa = -0.2500 rad | Median = -0.2750 rad | Mean GR SNR = 28.32 | Pos lnB Frac = 95.8%
+    Top Supporting Events  : GW240920_124024(+863.82), GW231123_135430(+859.21), GW231028_153006(+544.31), GW241127_061008(+535.69), GW250114_082203(+341.09)
+    Top Disfavoring Events : GW190828_063405(+2.05), GW241129_021832(+1.31), GW241006_015333(-1.09)
+
+5. EXECUTION WARNINGS / SKIPPED TASKS
+--------------------------------------------------------------------------------
+  - GW230814_230901 (IMRPhenomD): Empty or completely non-finite strain segment (H1_off_pre)
+  - GW230814_230901 (IMRPhenomXAS): Empty or completely non-finite strain segment (H1_off_pre)
+  - GW230814_230901 (IMRPhenomXHM): Empty or completely non-finite strain segment (H1_off_pre)
+
+6. GENERATED DIAGNOSTIC PLOTS
+--------------------------------------------------------------------------------
+  -> plots_PQG_LVK_v7_ChirpCalib_Ortho/1_psd_and_chirp_calibration_v7.png
+  -> plots_PQG_LVK_v7_ChirpCalib_Ortho/2_chirp_calib_multiband_sweep_v7.png
+  -> plots_PQG_LVK_v7_ChirpCalib_Ortho/3_global_kappa_posteriors_v7.png
+  -> plots_PQG_LVK_v7_ChirpCalib_Ortho/4_scaling_vs_event_lnB_v7.png
+================================================================================
