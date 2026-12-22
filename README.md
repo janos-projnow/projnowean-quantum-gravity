@@ -285,24 +285,6 @@ Extending the spring-lattice framework toward a broader candidate Theory of Ever
 ---
 In this spring-lattice mechanical system, the 4 forces are ridiculously - almost kindergarten-level - simple 4 geometric deformation modes of the 3D, spring-shaped cube lattice that creates spacetime. A regular cubic lattice, the edges of which are connected by springs. Space consists of the "ripples" of the springs of an immense number of such spring-edged cube pixels, 4 geometric deformation modes, and reality consists of the collective operation of this mechanical lattice.
 
-1, Axial compression : “gravitational” “force”:
-
-<img width="512" height="384" alt="Gravitational force" src="https://qph.cf2.quoracdn.net/main-qimg-91755e371fdacf11ccfc967a960e729e" />
-
-2, Axial torsion : “electromagnetic” “force”:
-
-<img width="512" height="384" alt="Electromagnetic force" src="https://qph.cf2.quoracdn.net/main-qimg-8f50f4b0b33e828da8e42bbba09aaac5" />
-
-3, Longitudinal phase shift : “weak” “force”:
-
-<img width="512" height="384" alt="Weak force" src="https://qph.cf2.quoracdn.net/main-qimg-867193a792168b6762ec7262d2ae0a41" />
-
-4, Radial inflation : “strong” “force”:
-
-<img width="512" height="384" alt="Strong force" src="https://qph.cf2.quoracdn.net/main-qimg-1f3b75a96abab3ec0b2d4b906fd4b50a" />
-
-
-
-
+<img width="662" height="768" alt="4 Forces in PQG" src="https://qph.cf2.quoracdn.net/main-qimg-3c01cd8e4f9cf07a7fa0f25d790d5329" />
 
 
